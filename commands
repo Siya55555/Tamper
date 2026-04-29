@@ -1,0 +1,25 @@
+python tamper_log.py add --event-type login_attempt --description "User john failed login due to wrong password" --user john --metadata "{\"ip\":\"192.168.1.10\"}"
+
+python tamper_log.py add --event-type login_success --description "User alice logged in successfully" --user alice --metadata "{\"ip\":\"192.168.1.15\"}"
+
+python tamper_log.py add --event-type transaction --description "User bob transferred ₹5000 to alice" --user bob --metadata "{\"method\":\"UPI\"}"
+
+python tamper_log.py add --event-type file_access --description "Admin accessed confidential_report.pdf" --user admin --metadata "{\"access\":\"read\"}"
+
+python tamper_log.py add --event-type suspicious_activity --description "Multiple failed login attempts detected from same IP" --metadata "{\"ip\":\"10.0.0.5\"}"
+
+python tamper_log.py add --event-type password_change --description "User john changed account password successfully" --user john --metadata "{\"status\":\"success\"}"
+
+
+
+python tamper_log.py list
+
+python tamper_log.py verify
+
+python tamper_log.py --anchor-path logs.anchor.json anchor
+
+python tamper_log.py --anchor-path logs.anchor.json verify
+
+python tamper_log.py verify
+
+python tamper_log.py --anchor-path logs.anchor.json verify
